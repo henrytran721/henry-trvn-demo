@@ -2,7 +2,7 @@
 
 **Live demo:** https://henrytran721.github.io/henry-trvn-demo/
 
-A demo of a personal daily dashboard: to-dos with a focus timer, calendar, goals, training and budget.
+A demo of a personal daily dashboard: to-dos with a focus timer, calendar, goals and training.
 
 Everything in it is invented sample data. It connects to no accounts, and changes reset when you refresh.
 
