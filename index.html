@@ -206,6 +206,13 @@ h2,[data-v=today] h1{word-spacing:.07em}
 #focus .lite,#f-nav,#wx{background:linear-gradient(180deg,rgb(255 255 255/.66),rgb(255 255 255/.32));border-color:rgb(255 255 255/.85);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgb(7 45 89/.12),0 6px 16px rgb(7 45 89/.12)}#focus .lite:hover,#wx:hover{background:rgb(255 255 255/.75)}
 .tabs a[aria-current]{box-shadow:inset 0 1px 0 rgb(255 255 255/.45)}
 @media(prefers-reduced-transparency:reduce){.dark,.seg [aria-pressed=true],.tabs a[aria-current],.nu.on{background:#ea5a3c}.lite,#ask button{background:#1c4a7c}#focus .lite,#f-nav,#wx{background:#eef7fc}}
+/* greeting: the last words shrink to fit one line */
+[data-v=today] h1 em{font-size:min(clamp(104px,15vw,176px),calc((100vw - 40px)/(var(--n,6)*.43)));white-space:nowrap}
+#l-open{width:calc(100% - 36px);margin:14px 18px 18px}
+#ldlg{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto}#ldlg .ch{position:sticky;top:-24px;margin:-24px -24px 0;padding:14px 14px 10px 24px;background:var(--solid);z-index:1}#ldlg h3{margin:26px 0 10px}
+#ldlg select{width:100%;min-height:46px;margin-top:14px;font:inherit;font-size:16px;border:1px solid rgb(170 204 235/.42);border-radius:11px;padding:0 12px;background:rgb(3 14 32/.5);color:var(--ink)}#ldlg option{color:#111;background:#fff}
+#ldlg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}#ldlg li{display:block;border:1px solid rgb(170 204 235/.28);border-radius:14px;padding:13px 16px 15px;background:rgb(121 174 224/.1);font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+#ldlg li small{display:block;font-size:13px;font-weight:400;letter-spacing:.08em;margin-bottom:3px}#ldlg li em{font:italic 400 24px/1 var(--disp);color:#a9d5fb;letter-spacing:-.01em}
 .demo{background:#072d59;color:#dbf2fc;text-align:center;font-size:14px;padding:9px 16px}
 </style>
 </head>
@@ -233,7 +240,7 @@ h2,[data-v=today] h1{word-spacing:.07em}
 </nav>
 <main class="wrap">
 <section data-v="today">
-  <div class="hd"><div><p class="mut" id="date"></p><h1><span id="hi">Hello</span>, <em>Henry</em></h1></div><div class="bar2"><button id="wx" type="button" hidden><svg class="i"><use href="#s-sun"/></svg><b></b><span></span></button><button class="dark" id="quick" type="button"><svg class="i"><use href="#s-plus"/></svg>Quick Add</button></div></div>
+  <div class="hd"><div><p class="mut" id="date"></p><h1><span id="hi">Hello,</span> <em id="hj">Henry</em></h1></div><div class="bar2"><button id="wx" type="button" hidden><svg class="i"><use href="#s-sun"/></svg><b></b><span></span></button><button class="dark" id="quick" type="button"><svg class="i"><use href="#s-plus"/></svg>Quick Add</button></div></div>
   <div class="grid">
     <div class="stack2">
       <div id="focus">
@@ -249,6 +256,7 @@ h2,[data-v=today] h1{word-spacing:.07em}
         <details id="a-fit"><summary>Training<span></span><svg class="i"><use href="#s-down"/></svg></summary><div class="in"><ul class="list" id="planned"></ul><a href="#training">All Training</a></div></details>
         <details id="a-money"><summary>Bills<span></span><svg class="i"><use href="#s-down"/></svg></summary><div class="in"><ul class="list" id="bills"></ul></div></details>
         <details id="a-src"><summary>Data Sources<span></span><svg class="i"><use href="#s-down"/></svg></summary><div class="in" id="src" role="status"></div></details>
+        <button class="lite" type="button" id="l-open"><svg class="i"><use href="#s-chat"/></svg>Greeting Library</button>
       </div>
     </div>
     <div class="stack2">
@@ -270,6 +278,7 @@ h2,[data-v=today] h1{word-spacing:.07em}
 
 </main>
 <dialog id="dlg" aria-labelledby="d-h"><form id="t-form"><h2 id="d-h">Add a To-Do</h2><label>What needs doing<input type="text" id="t-title" maxlength="300" autocomplete="off" required></label><label>Due date, if any<input type="date" id="t-due"></label><div class="seg" id="t-list" role="group" aria-label="List"><button type="button" data-l="personal">Personal</button><button type="button" data-l="work">Work</button></div><p class="late" id="t-err" role="alert" hidden></p><div class="end"><button class="lite" type="button" id="t-del" hidden>Delete</button><button class="lite" type="button" id="t-cancel">Cancel</button><button class="dark" id="t-go">Add</button></div></form></dialog>
+<dialog id="ldlg" aria-labelledby="l-h"><div class="ch"><h2 id="l-h">Greeting Library</h2><button class="ic" type="button" id="l-x" aria-label="Close" title="Close"><svg class="i"><use href="#s-x"/></svg></button></div><p class="mut" id="l-n"></p><select id="l-f" aria-label="Situation"><option value="">All situations</option></select><div id="l-l"></div></dialog>
 <dialog id="cwdlg" aria-labelledby="cw-h"><form id="cw-form"><h2 id="cw-h">Weather</h2><p id="cw-now" class="mut"></p><label>City<input type="text" id="cw-city" maxlength="60" autocomplete="off" placeholder="City, state" required></label><p class="late" id="cw-err" role="alert" hidden></p><div class="end"><button class="lite" type="button" id="cw-cancel">Close</button><button class="dark" id="cw-go">Save City</button></div></form></dialog>
 <dialog id="wdlg" aria-labelledby="w-h"><form id="w-form"><h2 id="w-h">Log a Workout</h2><label>What you did<input type="text" id="w-name" maxlength="80" autocomplete="off" placeholder="Hot yoga" required></label><label>Date<input type="date" id="w-date" required></label><label>Minutes<input type="number" id="w-min" inputmode="decimal" min="1" max="1440" step="any" required></label><label>Miles, if any<input type="number" id="w-mi" inputmode="decimal" min="0" max="200" step="any"></label><p class="late" id="w-err" role="alert" hidden></p><div class="end"><button class="lite" type="button" id="w-cancel">Cancel</button><button class="dark">Save</button></div></form></dialog>
 <dialog id="xdlg" aria-labelledby="x-h"><form id="x-form"><h2 id="x-h">Start with a Big Idea</h2><label>Big idea<textarea id="x-t" rows="2" maxlength="200" placeholder="What would make the next six weeks count?" required></textarea></label><button class="lite" type="button" id="x-ai" hidden><svg class="i"><use href="#s-ask"/></svg>Suggest Three Steps</button><p class="mut" id="x-aim" role="status" hidden></p><label>Step 1, weeks 1 and 2<textarea id="x-s0" rows="2" maxlength="160" placeholder="The first small thing to finish"></textarea></label><label>Step 2, weeks 3 and 4<textarea id="x-s1" rows="2" maxlength="160" placeholder="What comes after that"></textarea></label><label>Step 3, weeks 5 and 6<textarea id="x-s2" rows="2" maxlength="160" placeholder="What gets it over the line"></textarea></label><label>Start date<input type="date" id="x-d" required></label><p class="late" id="x-err" role="alert" hidden></p><div class="end"><button class="lite" type="button" id="x-del" hidden>Delete</button><button class="lite" type="button" id="x-cancel">Cancel</button><button class="dark" id="x-go">Start 6 Weeks</button></div></form></dialog>
@@ -455,15 +464,78 @@ function drawCards(){
   $("f-l").textContent=cards[ci]?.lab||"Today";
   put($("f-dots"),cards.map((_,i)=>`<i class="${i===ci?"on":""}"></i>`).join(""))}
 const flip=n=>{const c=$("f-c");ci=Math.max(0,Math.min(cards.length-1,n));c.scrollTo({left:ci*c.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});drawCards()};
-const SAY=[[5,["Night owl mode","Still up","Moonlight shift","Quiet hours"]],
-  [12,["Fresh start","Let’s get it","Coffee first","Own the morning","Up and at it","New day, new lap","Rise and run"]],
-  [17,["Keep it rolling","Second wind","Stay locked in","In the zone","Full steam ahead","Make it count","Halfway there"]],
-  [24,["Golden hour","Victory lap","Ease into it","Night moves","Soft landing","Slow it down","Good work today"]]];
-const phrase=d=>{const l=SAY.find(([to])=>d.getHours()<to)[1];return l[Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%l.length]};
+/* ---------- greetings: [id, situation, lines]. The part after | is set in the big italic. {n} {time} {m} {mi} {alert} are filled from today ---------- */
+const SAY=[
+["live","In the middle of something",["Aren’t you|busy?","You’re supposed to be|elsewhere.","Eyes up,|Henry.","This can|wait.","Caught you|scrolling.","Pay|attention."]],
+["soon","Starting within 30 minutes",["{m} minutes.|Move.","You have {m}|minutes.","Shoes on,|Henry.","{m} minutes. Don’t get|comfy.","Wrap it|up.","Almost|showtime."]],
+["nye","New Year’s Eve",["Last one of the|year.","One more day,|Henry.","Finish|strong.","Go out with a|bang.","See you next|year."]],
+["nyd","New Year’s Day",["New year. Same|legend.","Day one,|Henry.","Fresh page. Good|pen.","Hydrate|first.","Chapter|one."]],
+["alert","Weather alert",["{alert}. Stay|dry.","{alert}. Stay|safe.","Check the weather,|Henry.","{alert}. Plan|around it.","The sky has|notes."]],
+["overdue","Several overdue to-dos",["{n} overdue.|Explain.","{n} overdue. Pick|one.","Henry.|Seriously.","The list has|questions.","{n} overdue. I’m not|mad.","These won’t do|themselves.","We need to|talk.","Later is|now.","{n} overdue. Start|small."]],
+["late1","One overdue to-do",["One loose|end.","You forgot|something.","Just the one,|Henry.","It’s still|there.","Five minutes.|Tops.","So close to|clean."]],
+["due","Due today",["Due today. No|pressure.","Today’s the|day.","The deadline says|hi.","Do it before|dinner.","{n} due today. Easy|work.","Future you says|thanks."]],
+["clear","Nothing due",["Nothing due. Who|are you?","Inbox of life:|empty.","All clear,|Henry.","Suspiciously|on top of it.","Nothing due. Go|outside.","Look at you,|organized."]],
+["streak","Three or more done today",["{n} done. Who’s|this guy?","{n} down. Keep|going.","On a|roll.","Okay,|productive.","{n} done. Take a|bow.","Somebody ate|breakfast."]],
+["packed","Packed calendar",["{n} things today.|Hydrate.","Your calendar is|yelling.","{n} to go. Deep|breath.","Busy man,|Henry.","Who scheduled all|this?","Snacks are|mandatory."]],
+["open","Empty calendar",["Zero plans.|Bliss.","Nobody needs|you.","The day is|yours.","Wide open,|Henry.","Nothing booked. Make|trouble.","Free as a|bird."]],
+["wetrun","Run planned, rain likely",["Rain says no. You say|maybe.","Treadmill|weather.","Puddles build|character.","Wet socks|club.","Rain check,|Henry?"]],
+["run","Run planned today",["{mi} mi. No|excuses.","The shoes are|waiting.","{mi} mi stands between you and|dinner.","Run first. Complain|later.","Legs,|Henry.","Just go|easy.","Your watch is|judging."]],
+["ran","Workout done today",["Workout done. Now|gloat.","You already|won.","Legs earned the|couch.","Eat something,|champ.","Nice work,|Henry.","Sweat|equity."]],
+["rest","Rest day",["Rest day. Do|less.","Couch is|training.","No run. No|guilt.","Recover like a|pro.","Stretch, at|least."]],
+["rain","Rain likely",["Umbrella,|Henry.","Soup|weather.","Cancel your|hair.","Rain today. Stay|cozy.","Good day for|inside."]],
+["hot","Hot day",["It’s giving|oven.","Water. Now.|Henry.","Shade is a|lifestyle.","Iced|everything.","Too hot to|argue."]],
+["cold","Cold day",["Layers,|Henry.","Hoodie|season.","California cold is still|cold.","Hot drink|first.","Two pairs of|socks."]],
+["goal","6-week goal to revisit",["How’s the big|idea?","Your goal misses|you.","Check in,|Henry.","Still want|it?","Big idea. Small|step."]],
+["monday","Monday",["Monday. Be|nice.","Fresh week,|Henry.","Monday again?|Bold.","New lap. Same|legs.","Ease|in."]],
+["friday","Friday",["Friday.|Finally.","Almost|weekend.","Friday,|Henry.","Do one thing. Then|vanish.","Soft launch the|weekend."]],
+["weekend","Weekend",["No alarms.|Allegedly.","Weekend mode,|Henry.","Brunch is a|plan.","Do nothing.|Well.","Touch|grass."]],
+["night","Midnight to 5 AM",["It’s {time}.|Why?","Go to bed,|Henry.","{time}. Be|serious.","The moon called.|Sleep.","Nothing good happens at|{time}.","Tomorrow you is|begging.","Night owl|mode."]],
+["early","5 to 8 AM",["Up before the|sun.","Who hurt|you?","Coffee first,|Henry.","The birds are|impressed.","Early. Suspiciously|early.","Rise and|run."]],
+["morning","8 AM to noon",["Own the morning,|Henry.","Coffee, then|chaos.","Let’s get|it.","New day. New|lap.","Good morning,|menace.","Today has|potential."]],
+["midday","Noon to 2 PM",["Eat lunch,|Henry.","Halfway|there.","Lunch is not|optional.","Step away from the|screen.","Midday. Still|got it."]],
+["afternoon","2 to 5 PM",["Second|wind.","Don’t nap.|Or do.","Stay locked in,|Henry.","One more good|hour.","Snack|o’clock.","Full steam|ahead."]],
+["evening","5 to 9 PM",["Golden|hour.","Good work today,|Henry.","Dinner has|priority.","Victory|lap.","Close the|laptop.","You did|enough."]],
+["wind","9 PM to midnight",["Slow it down,|Henry.","Phone down|soon.","Soft|landing.","One more episode.|Sure.","Bed is|calling.","Tomorrow can|wait."]]];
+const NOW=3;// the first few always win: they are about right now
+const hour=h=>`${h%12||12} ${h<12?"AM":"PM"}`;
+// which situations hold, given plain facts about today
+const sits=x=>{const h=x.at.getHours(),w=x.at.getDay(),md=(x.at.getMonth()+1)*100+x.at.getDate(),run=x.mi>0&&!x.worked;
+  return Object.entries({alert:x.alert,live:x.live,soon:x.m>0,nye:md===1231,nyd:md===101,
+    overdue:x.over>1&&x.over,late1:x.over===1,due:x.due>0&&x.due,clear:x.over===0&&x.due===0,streak:x.done>2&&x.done,packed:x.left>3&&x.left,open:x.free,
+    wetrun:run&&x.rain>=60,run:run&&!(x.rain>=60),ran:x.worked,rest:x.rest&&!x.worked,rain:x.rain>=60&&!run,hot:x.high>=88,cold:x.high!=null&&x.high<=50,goal:x.goal,
+    monday:w===1,friday:w===5,weekend:w===0||w===6,
+    night:h<5,early:h>=5&&h<8,morning:h>=8&&h<12,midday:h>=12&&h<14,afternoon:h>=14&&h<17,evening:h>=17&&h<21,wind:h>=21}).filter(e=>e[1]).map(([id,n])=>[id,n])};
+const mix=n=>{n=Math.imul(n^n>>>15,0x2c1b3c6d);n=Math.imul(n^n>>>12,0x297a2d39);return (n^n>>>15)>>>0};
+const fill=(t,v)=>t.replace(/\{(\w+)\}/g,(_,k)=>v[k]??"").split("|");
+// one greeting per three hours; it stays put while it is still true
+let hi=null;const born=Date.now();
+function greet(x,ready){
+  const on=sits(x),slot=Math.floor((+x.at-x.at.getTimezoneOffset()*6e4)/108e5),now=on.find(([id])=>SAY.findIndex(s=>s[0]===id)<=NOW);
+  const from=now?[now]:ready?on:on.slice(-1);
+  if(!hi||hi.slot!==slot||hi.ready!==ready||!on.some(([id])=>id===hi.id)||now&&now[0]!==hi.id||!now&&SAY.findIndex(s=>s[0]===hi.id)<=NOW){const id=from[mix(slot)%from.length][0],l=SAY.find(s=>s[0]===id)[2];hi={id,slot,ready,line:l[mix(slot+7)%l.length]}}
+  return fill(hi.line,{n:on.find(([id])=>id===hi.id)?.[1],time:hour(x.at.getHours()),m:x.m,mi:x.mi,alert:x.alert})}
+function drawHi(now,t){
+  const w=weather(),d=iso(now),open=(S.todos||[]).filter(o=>!o.done&&o.due),timed=t.filter(e=>e.k==="cal"&&e.at),next=timed.find(e=>e.at>+now&&e.at-now<=18e5),plan=(S.plan||[]).find(p=>p.date===d);
+  const x={at:now,alert:w?.alert&&cap(w.alert.name),
+    live:timed.some(e=>e.at<=+now&&e.end>+now&&e.end-e.at<=144e5),m:next?Math.max(1,Math.round((next.at-now)/6e4)):0,
+    over:S.todos?open.filter(o=>loc(o.due)<today).length:null,due:S.todos?open.filter(o=>o.due===d).length:null,done:(S.todos||[]).filter(o=>o.done>=+today).length,
+    left:timed.filter(e=>e.end>+now).length,free:!!S.events&&!t.some(e=>e.k==="cal"),
+    mi:plan?.mi>0?+plan.mi.toFixed(1):0,worked:workouts().some(r=>r.date===d),rest:!!S.plan&&!!S.plan.length&&!!S.runs&&!plan,
+    rain:w?.when==="today"?w.rain:null,high:w?.high,goal:(S.six||[]).some(s=>!s.closed&&revisitOn(s)<=today)};
+  const [a,b]=greet(x,!!(S.todos&&S.events&&S.plan&&S.runs)||Date.now()-born>6e3);
+  if($("hi").textContent!==a||$("hj").textContent!==b){$("hi").textContent=a;$("hj").textContent=b;$("hj").style.setProperty("--n",b.length)}}
+setTimeout(()=>draw(),6100);
+function drawLib(){const f=$("l-f").value;let n=0;
+  put($("l-l"),SAY.map(([id,name,l])=>{const from=n;n+=l.length;return f&&f!==id?"":`<h3>${esc(name)}</h3><ul>${l.map((t,i)=>{const [a,b]=fill(t,{n:4,time:"2 AM",m:12,mi:5,alert:"Flood Watch"});return `<li><small>${String(from+i+1).padStart(3,"0")}</small>${esc(a)} <em>${esc(b)}</em></li>`}).join("")}</ul>`}).join(""));
+  $("l-n").textContent=`${n} greetings across ${SAY.length} situations. Times and counts here are examples. Today picks one that fits your day.`}
+$("l-f").insertAdjacentHTML("beforeend",SAY.map(([id,name,l])=>`<option value="${id}">${esc(name)} (${l.length})</option>`).join(""));
+$("l-f").addEventListener("change",()=>{drawLib();$("ldlg").scrollTop=0});
+$("l-open").addEventListener("click",()=>{$("l-f").value="";drawLib();$("ldlg").showModal();$("ldlg").scrollTop=0});
+$("l-x").addEventListener("click",()=>$("ldlg").close());
 function drawToday(){
   const now=new Date(),h=now.getHours(),ev=agenda(),t=ev.filter(e=>+e.d===+today);
   $("date").textContent=fmt(now,{weekday:"long",month:"long",day:"numeric"})+" at "+clock(now);
-  $("hi").textContent=phrase(now);
+  drawHi(now,t);
   const live=t.find(e=>e.at<=+now&&e.end>+now)||t.find(e=>e.at>+now);
   const any=[S.plan,S.events,S.appts].some(Boolean);
   $("sched").innerHTML=t.map(e=>`<li class="${e.k}${e.past?" past":""}${e===live?" now":""}"><time>${esc(e.when)}</time><div>${link(e.u,e.t)}<small>${[e.s,e.past?"Done":e===live?e.at<=+now?"Now":"Next":""].filter(Boolean).map(esc).join(", ")}</small></div></li>`).join("")||none(any?"Nothing scheduled today.":mcp===false?"Open this page on claude.ai to load your schedule.":"Loading your schedule…");
